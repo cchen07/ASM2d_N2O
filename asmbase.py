@@ -48,7 +48,7 @@ class asm_model(object):
         # temperature difference b/t what's used and baseline (20C), degC
         self._delta_t = self._temperature - 20
 
-        # oxygen transfer coefficient, mg/L-day
+        # oxygen transfer coefficient, d^-1
         # placeholder for now, let
         #   OUR = 60 mg/L-hr;
         #   Saturation DO = 9 mg/L; and
@@ -103,7 +103,7 @@ class asm_model(object):
         Set KLa value.
 
         Args:
-            kla:    new KLa value, mg/m3-day
+            kla:    new KLa value, d^-1
 
         Return:
             None
