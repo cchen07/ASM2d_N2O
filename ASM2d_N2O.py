@@ -52,7 +52,7 @@ class ASM2d_N2O(asm_model):
         self._comps = [0.0] * 24
 
         # intermediate results of Monod or Inhibition Terms
-        self._monods = [1.0] * 52
+        self._monods = [1.0] * 56
 
         # intermediate results of rate expressions
         self._rate_res = [0.0] * 40
@@ -366,36 +366,36 @@ class ASM2d_N2O(asm_model):
         self._stoichs['6_22'] = self._params['i_TSSBM'] * self._stoichs['6_16']
 
         self._stoichs['7_2'] = -1.0 / (self._params['Y_H'] * self._params['n_G'])
-        self._stoichs['7_4'] = self._params['i_NSF'] / self._params['Y_H'] - self._params['i_NBM']
+        self._stoichs['7_4'] = self._params['i_NSF'] / (self._params['Y_H'] * self._params['n_G']) - self._params['i_NBM']
         self._stoichs['7_8'] = (1.0 - self._params['Y_H'] * self._params['n_G']) / ((8 / 7) * self._params['Y_H'] * self._params['n_G'])
         self._stoichs['7_9'] = 0.0 - (1.0 - self._params['Y_H'] * self._params['n_G']) / ((8 / 7) * self._params['Y_H'] * self._params['n_G'])
-        self._stoichs['7_10'] = self._params['i_PSF'] / self._params['Y_H'] - self._params['i_PBM']
+        self._stoichs['7_10'] = self._params['i_PSF'] / (self._params['Y_H'] * self._params['n_G']) - self._params['i_PBM']
         self._stoichs['7_16'] = 1.0
         self._stoichs['7_12'] = (1 / 14) * self._stoichs['7_4'] + (-1 / 14) * self._stoichs['7_8'] + (-1 / 14) * self._stoichs['7_9'] + (-1.5 / 31) * self._stoichs['7_10']
         self._stoichs['7_22'] = self._params['i_TSSBM'] * self._stoichs['7_16']
 
         self._stoichs['8_2'] = -1.0 / (self._params['Y_H'] * self._params['n_G'])
-        self._stoichs['8_4'] = self._params['i_NSF'] / self._params['Y_H'] - self._params['i_NBM']
+        self._stoichs['8_4'] = self._params['i_NSF'] / (self._params['Y_H'] * self._params['n_G']) - self._params['i_NBM']
         self._stoichs['8_7'] = (1.0 - self._params['Y_H'] * self._params['n_G']) / ((4 / 7) * self._params['Y_H'] * self._params['n_G'])
         self._stoichs['8_8'] = 0.0 - (1.0 - self._params['Y_H'] * self._params['n_G']) / ((4 / 7) * self._params['Y_H'] * self._params['n_G'])
-        self._stoichs['8_10'] = self._params['i_PSF'] / self._params['Y_H'] - self._params['i_PBM']
+        self._stoichs['8_10'] = self._params['i_PSF'] / (self._params['Y_H'] * self._params['n_G']) - self._params['i_PBM']
         self._stoichs['8_16'] = 1.0
         self._stoichs['8_12'] = (1 / 14) * self._stoichs['8_4'] + (-1 / 14) * self._stoichs['8_8'] + (-1.5 / 31) * self._stoichs['8_10']
         self._stoichs['8_22'] = self._params['i_TSSBM'] * self._stoichs['8_16']
 
         self._stoichs['9_2'] = -1.0 / (self._params['Y_H'] * self._params['n_G'])
-        self._stoichs['9_4'] = self._params['i_NSF'] / self._params['Y_H'] - self._params['i_NBM']
+        self._stoichs['9_4'] = self._params['i_NSF'] / (self._params['Y_H'] * self._params['n_G']) - self._params['i_NBM']
         self._stoichs['9_6'] = (1.0 - self._params['Y_H'] * self._params['n_G']) / ((4 / 7) * self._params['Y_H'] * self._params['n_G'])
         self._stoichs['9_7'] = 0.0 - (1.0 - self._params['Y_H'] * self._params['n_G']) / ((4 / 7) * self._params['Y_H'] * self._params['n_G'])
-        self._stoichs['9_10'] = self._params['i_PSF'] / self._params['Y_H'] - self._params['i_PBM']
+        self._stoichs['9_10'] = self._params['i_PSF'] / (self._params['Y_H'] * self._params['n_G']) - self._params['i_PBM']
         self._stoichs['9_16'] = 1.0
         self._stoichs['9_12'] = (1 / 14) * self._stoichs['9_4']+ (-1.5 / 31) * self._stoichs['9_10']
         self._stoichs['9_22'] = self._params['i_TSSBM'] * self._stoichs['9_16']
 
         self._stoichs['10_2'] = -1.0 / (self._params['Y_H'] * self._params['n_G'])
-        self._stoichs['10_4'] = self._params['i_NSF'] / self._params['Y_H'] - self._params['i_NBM']
+        self._stoichs['10_4'] = self._params['i_NSF'] / (self._params['Y_H'] * self._params['n_G']) - self._params['i_NBM']
         self._stoichs['10_6'] = 0.0 - (1.0 - self._params['Y_H'] * self._params['n_G']) / ((4 / 7) * self._params['Y_H'] * self._params['n_G'])
-        self._stoichs['10_10'] = self._params['i_PSF'] / self._params['Y_H'] - self._params['i_PBM']
+        self._stoichs['10_10'] = self._params['i_PSF'] / (self._params['Y_H'] * self._params['n_G']) - self._params['i_PBM']
         self._stoichs['10_13'] = (1.0 - self._params['Y_H'] * self._params['n_G']) / ((4 / 7) * self._params['Y_H'] * self._params['n_G'])
         self._stoichs['10_16'] = 1.0
         self._stoichs['10_12'] = (1 / 14) * self._stoichs['10_4'] + (-1.5 / 31) * self._stoichs['10_10']
@@ -510,7 +510,7 @@ class ASM2d_N2O(asm_model):
         self._stoichs['24_9'] = 0.0 - (1.0 - self._params['Y_PAO'] * self._params['n_G']) / ((8 / 7) * self._params['Y_PAO'] * self._params['n_G'])
         self._stoichs['24_10'] = 0.0 - self._params['i_PBM']
         self._stoichs['24_17'] = 1.0
-        self._stoichs['24_19'] = -1.0 / self._params['Y_PAO']
+        self._stoichs['24_19'] = -1.0 / (self._params['Y_PAO'] * self._params['n_G'])
         self._stoichs['24_12'] = (1 / 14) * self._stoichs['24_4'] + (-1 / 14) * self._stoichs['24_8'] + (-1 / 14) * self._stoichs['24_9'] + (-1.5 / 31) * self._stoichs['24_10']
         self._stoichs['24_22'] = self._params['i_TSSBM'] * self._stoichs['24_17'] + 0.6 * self._stoichs['24_19']
 
@@ -519,7 +519,7 @@ class ASM2d_N2O(asm_model):
         self._stoichs['25_8'] = 0.0 - (1.0 - self._params['Y_PAO'] * self._params['n_G']) / ((4 / 7) * self._params['Y_PAO'] * self._params['n_G'])
         self._stoichs['25_10'] = 0.0 - self._params['i_PBM']
         self._stoichs['25_17'] = 1.0
-        self._stoichs['25_19'] = -1.0 / self._params['Y_PAO']
+        self._stoichs['25_19'] = -1.0 / (self._params['Y_PAO'] * self._params['n_G'])
         self._stoichs['25_12'] = (1 / 14) * self._stoichs['25_4'] + (-1 / 14) * self._stoichs['25_8'] + (-1.5 / 31) * self._stoichs['25_10']
         self._stoichs['25_22'] = self._params['i_TSSBM'] * self._stoichs['25_17'] + 0.6 * self._stoichs['25_19']
 
@@ -528,7 +528,7 @@ class ASM2d_N2O(asm_model):
         self._stoichs['26_7'] = 0.0 - (1.0 - self._params['Y_PAO'] * self._params['n_G']) / ((4 / 7) * self._params['Y_PAO'] * self._params['n_G'])
         self._stoichs['26_10'] = 0.0 - self._params['i_PBM']
         self._stoichs['26_17'] = 1.0
-        self._stoichs['26_19'] = -1.0 / self._params['Y_PAO']
+        self._stoichs['26_19'] = -1.0 / (self._params['Y_PAO'] * self._params['n_G'])
         self._stoichs['26_12'] = (1 / 14) * self._stoichs['26_4'] + (-1.5 / 31) * self._stoichs['26_10']
         self._stoichs['26_22'] = self._params['i_TSSBM'] * self._stoichs['26_17'] + 0.6 * self._stoichs['26_19']
 
@@ -537,7 +537,7 @@ class ASM2d_N2O(asm_model):
         self._stoichs['27_10'] = 0.0 - self._params['i_PBM']
         self._stoichs['27_13'] = (1.0 - self._params['Y_PAO'] * self._params['n_G']) / ((4 / 7) * self._params['Y_PAO'] * self._params['n_G'])
         self._stoichs['27_17'] = 1.0
-        self._stoichs['27_19'] = -1.0 / self._params['Y_PAO']
+        self._stoichs['27_19'] = -1.0 / (self._params['Y_PAO'] * self._params['n_G'])
         self._stoichs['27_12'] = (1 / 14) * self._stoichs['27_4'] + (-1.5 / 31) * self._stoichs['27_10']
         self._stoichs['27_22'] = self._params['i_TSSBM'] * self._stoichs['27_17'] + 0.6 * self._stoichs['27_19']
 
@@ -702,7 +702,10 @@ class ASM2d_N2O(asm_model):
 
         # Omitted monod terms earlier
         self._monods[52] = self._monod(comps[8], self._params['K_NO3'])
-        self._monods[53] = self._monod(comps[3], 10e-12)
+        self._monods[53] = self._monod(comps[3], 1e-12)
+        # NO inhibition terms for denitrification steps 3 (NO2 -> NO) and 5 (N2O -> N2)
+        self._monods[54] = self._monod(self._params['K_I3NO'], comps[6])
+        self._monods[55] = self._monod(self._params['K_I5NO'], comps[6])
 
         ## Calculate reaction rates
         self._rate_res[0] = self._params['K_H'] * self._monods[0] * self._monods[1] * comps[15]
@@ -712,26 +715,26 @@ class ASM2d_N2O(asm_model):
         self._rate_res[4] = self._params['mu_H'] * self._monods[6] * self._monods[7] * self._monods[8] * self._monods[9] * self._monods[10] * self._monods[11] * comps[15]
         self._rate_res[5] = self._params['mu_H'] * self._monods[12] * self._monods[13] * self._monods[8] * self._monods[9] * self._monods[10] * self._monods[11] * comps[15]
         self._rate_res[6] = self._params['mu_H'] * self._params['n_NO3_D'] * self._monods[6] * self._monods[7] * self._monods[14] * self._monods[52] * self._monods[9] * self._monods[10] * self._monods[11] * comps[15]
-        self._rate_res[7] = self._params['mu_H'] * self._params['n_G3'] * self._monods[15] * self._monods[7] * self._monods[16] * self._monods[17] * self._monods[9] * self._monods[10] * self._monods[11] * comps[15]
+        self._rate_res[7] = self._params['mu_H'] * self._params['n_G3'] * self._monods[15] * self._monods[7] * self._monods[16] * self._monods[54] * self._monods[17] * self._monods[9] * self._monods[10] * self._monods[11] * comps[15]
         self._rate_res[8] = self._params['mu_H'] * self._params['n_G4'] * self._monods[18] * self._monods[7] * self._monods[19] * self._monods[20] * self._monods[9] * self._monods[10] * self._monods[11] * comps[15]
-        self._rate_res[9] = self._params['mu_H'] * self._params['n_G5'] * self._monods[21] * self._monods[7] * self._monods[22] * self._monods[23] * self._monods[9] * self._monods[10] * self._monods[11] * comps[15]
+        self._rate_res[9] = self._params['mu_H'] * self._params['n_G5'] * self._monods[21] * self._monods[7] * self._monods[22] * self._monods[55] * self._monods[23] * self._monods[9] * self._monods[10] * self._monods[11] * comps[15]
         self._rate_res[10] = self._params['mu_H'] * self._params['n_NO3_D'] * self._monods[12] * self._monods[13] * self._monods[14] * self._monods[52] * self._monods[9] * self._monods[10] * self._monods[11] * comps[15]
-        self._rate_res[11] = self._params['mu_H'] * self._params['n_G3'] * self._monods[24] * self._monods[13] * self._monods[16] * self._monods[17] * self._monods[9] * self._monods[10] * self._monods[11] * comps[15]
+        self._rate_res[11] = self._params['mu_H'] * self._params['n_G3'] * self._monods[24] * self._monods[13] * self._monods[16] * self._monods[54] * self._monods[17] * self._monods[9] * self._monods[10] * self._monods[11] * comps[15]
         self._rate_res[12] = self._params['mu_H'] * self._params['n_G4'] * self._monods[25] * self._monods[13] * self._monods[19] * self._monods[20] * self._monods[9] * self._monods[10] * self._monods[11] * comps[15]
-        self._rate_res[13] = self._params['mu_H'] * self._params['n_G5'] * self._monods[26] * self._monods[13] * self._monods[22] * self._monods[23] * self._monods[9] * self._monods[10] * self._monods[11] * comps[15]
-        self._rate_res[14] = self._params['q_fe'] * self._monods[14] * self._monods[27] * self._monod[28] * self._monods[11] * comps[15]
+        self._rate_res[13] = self._params['mu_H'] * self._params['n_G5'] * self._monods[26] * self._monods[13] * self._monods[22] * self._monods[55] * self._monods[23] * self._monods[9] * self._monods[10] * self._monods[11] * comps[15]
+        self._rate_res[14] = self._params['q_fe'] * self._monods[14] * self._monods[27] * self._monods[28] * self._monods[11] * comps[15]
         self._rate_res[15] = self._params['b_H'] * comps[15]
         self._rate_res[16] = self._params['q_PHA'] * self._monods[29] * self._monods[30] * self._monods[31] * comps[16]
         self._rate_res[17] = self._params['q_PP'] * self._monods[32] * self._monods[33] * self._monods[30] * self._monods[34] * self._monods[35] * comps[16]
         self._rate_res[18] = self._params['q_PP'] * self._params['n_NO3_P'] * self._monods[36] * self._monods[37] * self._monods[33] * self._monods[30] * self._monods[34] * self._monods[35] * comps[16]
-        self._rate_res[19] = self._params['q_PP'] * self._params['n_G3'] * self._monods[16] * self._monods[17] * self._monods[33] * self._monods[30] * self._monods[34] * self._monods[35] * comps[16]
+        self._rate_res[19] = self._params['q_PP'] * self._params['n_G3'] * self._monods[16] * self._monods[54] * self._monods[17] * self._monods[33] * self._monods[30] * self._monods[34] * self._monods[35] * comps[16]
         self._rate_res[20] = self._params['q_PP'] * self._params['n_G4'] * self._monods[19] * self._monods[20] * self._monods[33] * self._monods[30] * self._monods[34] * self._monods[35] * comps[16]
-        self._rate_res[21] = self._params['q_PP'] * self._params['n_G5'] * self._monods[22] * self._monods[23] * self._monods[33] * self._monods[30] * self._monods[34] * self._monods[35] * comps[16]
+        self._rate_res[21] = self._params['q_PP'] * self._params['n_G5'] * self._monods[22] * self._monods[55] * self._monods[23] * self._monods[33] * self._monods[30] * self._monods[34] * self._monods[35] * comps[16]
         self._rate_res[22] = self._params['mu_PAO'] * self._monods[32] * self._monods[33] * self._monods[9] * self._monods[30] * self._monods[34] * comps[16]
         self._rate_res[23] = self._params['mu_PAO'] * self._params['n_NO3_P'] * self._monods[36] * self._monods[37] * self._monods[33] * self._monods[9] * self._monods[30] * self._monods[34] * comps[16]
-        self._rate_res[24] = self._params['mu_PAO'] * self._params['n_G3'] * self._monods[16] * self._monods[17] * self._monods[33] * self._monods[9] * self._monods[30] * self._monods[34] * comps[16]
+        self._rate_res[24] = self._params['mu_PAO'] * self._params['n_G3'] * self._monods[16] * self._monods[54] * self._monods[17] * self._monods[33] * self._monods[9] * self._monods[30] * self._monods[34] * comps[16]
         self._rate_res[25] = self._params['mu_PAO'] * self._params['n_G4'] * self._monods[19] * self._monods[20] * self._monods[33] * self._monods[9] * self._monods[30] * self._monods[34] * comps[16]
-        self._rate_res[26] = self._params['mu_PAO'] * self._params['n_G5'] * self._monods[22] * self._monods[23] * self._monods[33] * self._monods[9] * self._monods[30] * self._monods[34] * comps[16]
+        self._rate_res[26] = self._params['mu_PAO'] * self._params['n_G5'] * self._monods[22] * self._monods[55] * self._monods[23] * self._monods[33] * self._monods[9] * self._monods[30] * self._monods[34] * comps[16]
         self._rate_res[27] = self._params['b_PAO'] * self._monods[30] * comps[16]
         self._rate_res[28] = self._params['b_PP'] * self._monods[30] * comps[17]
         self._rate_res[29] = self._params['b_PHA'] * self._monods[30] * comps[18]
@@ -1154,7 +1157,7 @@ class ASM2d_N2O(asm_model):
 
     def _rate21_X_TSS(self):
         '''
-        Overall process rate for total suspended solids (mgCOD/L/d).
+        Overall process rate for total suspended solids (mgTSS/L/d).
 
         Return:
             rate (float): Process rate for total suspended solids.
@@ -1197,7 +1200,7 @@ class ASM2d_N2O(asm_model):
 
     def _rate22_X_MeOH(self):
         '''
-        Overall process rate for P-precipitation with Fe(OH)3 (mgP/L/d).
+        Overall process rate for P-precipitation with Fe(OH)3 (mgTSS/L/d).
         
         Return:
             rate (float): Process rate for P-precipitation.
@@ -1207,7 +1210,7 @@ class ASM2d_N2O(asm_model):
     
     def _rate23_X_MeP(self):
         '''
-        Overall process rate for P-redissolution (mgP/L/d).
+        Overall process rate for P-redissolution as FePO4 (mgTSS/L/d).
         
         Return:
             rate (float): Process rate for P-redissolution.
@@ -1243,7 +1246,7 @@ class ASM2d_N2O(asm_model):
         # Calculate hydraulic retention time
         _HRT = vol / flow
 
-        if fix_DO or self._bulk_DO == 0:
+        if fix_DO:
             result = [0.0]
         else:
             result = [(in_comps[0] - mo_comps[0]) / _HRT
